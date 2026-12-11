@@ -47,6 +47,9 @@ is welcome, but inspect the generated pages and examples too when accessible.
    workflow, and conformance language in both directions. Prose and computable
    definitions can each be wrong. Escalate unresolved design intent rather than
    rewriting one side to agree with the other by assumption.
+   Check each in-scope ValueSet binding against the published HL7 Terminology
+   (THO) package using the workflow and helper in the review method. Record
+   the results in both reports.
 3. **Examples ↔ definition and prose.** Inspect each in-scope example and its
    narrative; parse available serializations. Check internal/linked identities,
    references, lifecycle, chronology, terminology, units, and domain meaning.

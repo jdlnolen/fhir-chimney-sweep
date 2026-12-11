@@ -53,6 +53,41 @@ resolves it; otherwise ask the owning work group which intent is authoritative.
 A cleanup suggestion must not add a new requirement or imply all optional
 elements are required. Do not import assumptions from another FHIR release.
 
+### HL7 Terminology (THO) ValueSet check
+
+Use the StructureDefinition JSON from the reviewed build. Use the effective
+snapshot to include inherited bindings and sliced element IDs. If only a
+differential is available, resolve the matching base definitions before
+claiming full coverage. Check any profiles included in the review scope.
+
+Select the [published HL7 Terminology package](https://terminology.hl7.org/en/downloads.html).
+Use the latest published release unless the task specifies a THO release.
+Record the package ID, release version, and retrieval date. Use the official
+FHIR package cache or extract the official archive and pass the directory
+containing `package.json` and `.index.json` to the bundled helper:
+
+```sh
+python /path/to/skill/scripts/check_tho_valuesets.py /path/to/StructureDefinition.json /path/to/tho/package
+```
+
+The helper emits one row per primary or additional binding in the input,
+including additional binding extensions and legacy minimum/maximum bindings.
+Keep the JSON as evidence and apply any narrower review scope to its rows.
+The lookup uses the exact ValueSet canonical URL. For a `url|version` binding,
+check the ValueSet's business version as well as the URL. Review the reported
+statuses for a match, another version only, absence from the checked package,
+or a fragment reference that needs resolution in its containing resource.
+An unavailable package or unresolved binding must be recorded as unverified.
+
+Resolve absent canonicals against the selected FHIR core or IG packages and
+official dependencies as applicable. Confirm any apparent relocation from
+official source evidence before suggesting a canonical change. Identical names
+and successful redirects alone cannot establish identity. A core-owned,
+IG-owned, or externally maintained ValueSet may be valid outside THO. If an
+artifact's absence or version mismatch is a concern, cite the applicable
+policy or demonstrated resolution problem in the finding. This check measures
+publication presence. Code membership and expansion need their own evidence.
+
 ## Example pass
 
 Reconcile the published example list with source and generated artifacts. Inspect

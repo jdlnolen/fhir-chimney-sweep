@@ -50,6 +50,18 @@ The JSON object contains exactly these keys:
   reassessing the final pinned revision. These remain pending reviewer checks,
   not a claim that source changes were made.
 
+For new sweeps include a separate `THO ValueSet coverage` check. Give the
+package and release, counts of binding lookup outcomes, and the scope of the
+check. Use `passed` for a completed lookup with supported outcomes, including
+ValueSets legitimately published elsewhere. Use `failed` for a demonstrated
+problem with a binding expected to resolve in THO, `not-run` for unavailable
+or incomplete evidence, and `not-applicable` when there are no in-scope
+ValueSet bindings. Record each in-scope binding under Documentation inventory
+(group shared canonicals where the results agree), with element IDs, strengths
+or purposes, exact bound canonicals, lookup results, and source IDs for the
+StructureDefinition and THO release. Include the version found when it differs
+from the bound version. Cite other verified publishers when relevant.
+
 Recommendation values:
 
 - `Changes required` when demonstrated corrections remain.

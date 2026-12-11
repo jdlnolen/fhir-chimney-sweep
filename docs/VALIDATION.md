@@ -136,3 +136,21 @@ targeted source scan found no task-local filesystem paths in the packaged text.
 `git diff --check` passes. These checks validate the report contract, generated
 artifacts, and plugin packaging; they do not independently establish the
 substantive accuracy or completeness of the dated Observation review.
+
+## THO ValueSet coverage update (2026-12-11)
+
+Version 0.1.2 adds a package-index lookup to the sweep's documentation pass.
+It compares the canonical URL and any specified ValueSet version using the
+selected [HL7 Terminology package](https://terminology.hl7.org/en/downloads.html).
+
+- All 28 unit tests passed. The new tests exercise exact canonical and version
+  matching, additional bindings, differential scope, and an empty package index.
+- The installed Codex helper was run against the local R6
+  `6.0.0-snapshot1` MedicationRequest snapshot and `hl7.terminology#7.5.0`.
+  The index contained the exact canonicals at two of the 15 binding locations.
+  The other 13 were absent from that package. These are package lookup results.
+- A synthetic THO check entry appeared in both compiled report formats.
+  The Claude marketplace and plugin manifests passed native strict validation.
+- Codex reported 0.1.2 installed and enabled from the local marketplace. The
+  cached skill instructions, reporting references, and lookup helper matched
+  the working copy. A fresh agent-driven sweep was not run.
