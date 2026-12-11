@@ -8,6 +8,8 @@ For one resource, it checks:
 2. Examples for conformance issues, semantic consistency, narrative agreement,
    reference integrity, and useful coverage.
 3. Relevant module or IG overview pages, including diagrams and workflow descriptions.
+4. Publication of the resource's bound ValueSets in HL7 Terminology (THO),
+   checked by canonical URL and specified ValueSet version.
 
 Every run produces **one Markdown report and one matching Word report** containing
 the proposed changes, evidence, replacement wording or element-level edits,
@@ -138,6 +140,13 @@ for the input fields. Existing output files are preserved unless `--overwrite`
 is explicitly supplied. A shared content ID in both reports helps identify
 matching revisions. Keep working JSON and downloaded evidence outside the FHIR
 source checkout; only the two reports are default deliverables.
+
+The THO lookup also runs independently using the reviewed StructureDefinition
+and an extracted [published THO package](https://terminology.hl7.org/en/downloads.html):
+
+```sh
+python3 plugins/fhir-chimney-sweep/skills/fhir-chimney-sweep/scripts/check_tho_valuesets.py /path/to/StructureDefinition.json /path/to/tho/package
+```
 
 Word visual QA requires rendering and **inspection of every page**. Use the
 host's document renderer, or the bundled fallback with LibreOffice and Poppler:
