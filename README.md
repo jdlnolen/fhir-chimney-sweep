@@ -159,6 +159,16 @@ If those tools are unavailable, the skill discloses the visual-QA limitation.
 No source or private examples are uploaded to a public validator by this plugin.
 Ordinary host model/tool data policies still apply when using an AI assistant.
 
+## Claude subscription behavior
+
+When the host delegates work to Claude Code, a verified first-party
+subscription route and task permissions are required. An unavailable usage
+meter does not block a bounded authorized attempt. Actual provider limits
+follow the installing user's permitted fallback; paid continuation and API
+fallback are never enabled by this workflow. Account-level paid continuation
+can already be enabled, so a subscription login is not a guarantee of no
+charges. See the [startup and fallback contract](plugins/fhir-chimney-sweep/skills/fhir-chimney-sweep/references/claude-subscription.md).
+
 ## Development and contributions
 
 ```sh
