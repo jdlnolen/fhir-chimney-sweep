@@ -10,6 +10,15 @@ matching `.docx` report. Review all three surfaces together, not as unrelated
 copy-editing passes. The goal is consistent meaning, implementable examples,
 and clear reading. This is an advisory review, not publication approval.
 
+## Claude collaboration and usage
+
+When the host selects Claude Code for an authorized review, apply
+[Claude subscription startup](references/claude-subscription.md). Verify the
+first-party subscription route and applicable permissions; missing allowance
+or cost telemetry alone does not block a bounded authorized attempt. Preserve
+the sweep's review-only scope, report evidence and one review owner
+during any authorized fallback. Claude is not a required runtime dependency.
+
 ## Establish the target
 
 - Use the named resource, release/build, repository, and domain scope. If no
